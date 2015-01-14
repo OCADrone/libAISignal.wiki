@@ -13,6 +13,10 @@ sigclient.set_address("127.0.0.1");  // Set signal server address
 sigclient.set_port(5007);            // Set signal server port
 sigclient.connect();                 // Connect to server - throw an error if connection fails
 
+// Stack
+// Signals are stored in a local (client-side) stack of size 20 by default.
+sigclient.set_limit(42); // Set local signals stack size to 42
+
 // Subscribe
 // We'll now inform the server instance from which channels we want to receive signals.
 // When subscribing to a channel, server start to send new signals immediately in receiver thread.
