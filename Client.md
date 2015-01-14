@@ -1,6 +1,9 @@
 ## What is a client ?
 A client is a process receiving and sending signals. This page explain how to use `client` object to start receiving and sending signals.
 
+## Client code implementation
+The [Signal](https://github.com/OCADrone/Signal) repository contains a sample client with a shell-like interface.
+
 ## How-to
 Include `<libAISignal/client.hh>`, and don't forget to link with the library. Before using object, you must configure network link.
 
