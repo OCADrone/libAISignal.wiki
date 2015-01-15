@@ -31,10 +31,12 @@ sigclient.subscribe(".system.tests.lol"); // Subscribe to ".system.tests.lol" ch
 // Using fetch(), an empty signal can be returned if no new signal is available. 
 AISignal::signal sig;  // Received signal
 
-sig = sigclient.fetch(".test");                       // Return new signal from '.test', or empty one.
-sig = sigclient.fetch(".test", AISignal::mode::FIFO); // Return oldest available signal
-sig = sigclient.fetch(".test", AISignal::mode::LIFO); // Return newest available signal
-sig = sigclient.fetch(".smtg_else");                  // Not subscribed to , will always return emtpy signal
+sig = sigclient.fetch(".test");                         // Return new signal from '.test', or empty one.
+sig = sigclient.fetch(".test", AISignal::mode::FIFO);   // Return oldest available signal
+sig = sigclient.fetch(".test", AISignal::mode::LIFO);   // Return newest available signal
+sig = sigclient.fetch(".test", AISignal::mode::SINGLE); // Return last received signal and delete older ones.
+sig = sigclient.fetch(".smtg_else");                    // Not subscribed to , will always return emtpy signal
+
 
 // Sending signals
 // You can send signal on all available channels. If a channel doesn't exists, signal will be discarded.
